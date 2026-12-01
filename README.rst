@@ -415,6 +415,20 @@ Override the words that use the indefinite articles "a" or "an":
     >>> 
 
 
+BUILDING AND TESTING
+====================
+
+Requires Python 3.10 or newer and git.
+
+.. code-block:: shell
+
+    git clone https://github.com/jaraco/inflect.git
+    cd inflect
+    python3 -m venv .venv
+    source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+    pip install -e ".[test]"
+    python -m pytest
+
 DESCRIPTION
 ===========
 
