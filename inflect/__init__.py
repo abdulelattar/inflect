@@ -2733,22 +2733,20 @@ class engine:
             count = self.persistent_count
 
         if count is not None:
-            numeric_one = count == 1 and not isinstance(count, bool)
-            count = (
-                1
-                if (
-                    numeric_one
-                    or (str(count) in pl_count_one)
-                    or (
-                        self.classical_dict["zero"]
-                        and str(count).lower() in pl_count_zero
-                    )
-                )
-                else 2
-            )
+            count = 1 if self._is_singular_count(count) else 2
         else:
             count = ""
         return count
+
+    def _is_singular_count(self, count: str | float) -> bool:
+        if count == 1 and not isinstance(count, bool):
+            return True
+        if str(count) in pl_count_one:
+            return True
+        return self._is_classical_zero(count)
+
+    def _is_classical_zero(self, count: str | float) -> bool:
+        return bool(self.classical_dict["zero"]) and str(count).lower() in pl_count_zero
 
     # @profile
     def _plnoun(  # noqa: C901
