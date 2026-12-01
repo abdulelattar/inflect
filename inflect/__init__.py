@@ -3968,13 +3968,7 @@ class engine:
 
         # Handle "stylistic" conversions (up to a given threshold)...
         if threshold is not None and float(num) > threshold:
-            spnum = num.split(".", 1)
-            if comma:
-                spnum[0] = _group_thousands(spnum[0], comma)
-            try:
-                return f"{spnum[0]}.{spnum[1]}"
-            except IndexError:
-                return str(spnum[0])
+            return self._format_above_threshold(num, comma)
 
         if group < 0 or group > 3:
             raise BadChunkingOptionError
@@ -4049,6 +4043,20 @@ class engine:
             else ''.join(self._render(numchunks, decimal, resolved_comma))
         )
         return signout + valout
+
+    @staticmethod
+    def _format_above_threshold(num: str, comma: Falsish | str) -> str:
+        """
+        Return num as digits, with thousands grouped by comma, for numbers
+        above the threshold passed to number_to_words.
+        """
+        spnum = num.split(".", 1)
+        if comma:
+            spnum[0] = _group_thousands(spnum[0], comma)
+        try:
+            return f"{spnum[0]}.{spnum[1]}"
+        except IndexError:
+            return str(spnum[0])
 
     @staticmethod
     def _render(chunks, decimal, comma):
