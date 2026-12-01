@@ -2667,14 +2667,15 @@ class engine:
         finally:
             self.classical_dict = classval.copy()
 
-        if pl == self.plural or pl == self.plural_noun:
+        compares_nouns = pl == self.plural or pl == self.plural_noun
+        compares_adjectives = pl == self.plural or pl == self.plural_adj
+
+        if compares_nouns:
             if self._pl_check_plurals_N(word1, word2):
                 return "p:p"
             if self._pl_check_plurals_N(word2, word1):
                 return "p:p"
-        if (pl == self.plural or pl == self.plural_adj) and self._pl_check_plurals_adj(
-            word1, word2
-        ):
+        if compares_adjectives and self._pl_check_plurals_adj(word1, word2):
             return "p:p"
         return False
 
