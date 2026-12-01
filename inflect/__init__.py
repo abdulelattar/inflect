@@ -3977,8 +3977,8 @@ class engine:
         if num in nth_suff:
             num = zero
 
-        myord = num[-2:] in nth_suff
-        if myord:
+        is_ordinal = num[-2:] in nth_suff
+        if is_ordinal:
             num = num[:-2]
 
         chunks, finalpoint = self._chunk_num(num, decimal, group)
@@ -4021,7 +4021,7 @@ class engine:
         if first != 0:
             numchunks = chunks[0].split(", ")
 
-        if myord and numchunks:
+        if is_ordinal and numchunks:
             numchunks[-1] = self._sub_ord(numchunks[-1])
 
         for chunk in chunks[1:]:
